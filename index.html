@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Resume and LinkedIn Profile Optimizer — by Ayesha Qaisar</title>
+<meta name="description" content="AI Resume and LinkedIn Profile Optimizer by Ayesha Qaisar: professional summary, ATS keywords, LinkedIn headline options, resume preview and ATS checklist score.">
+<style>
+:root{--navy:#172333;--cream:#F8EDE5;--peach:#E8CFC0;--dusty:#D9B8A5;--ink:#1D2227;--card:#fff;--muted:#6b7280;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--navy),#24344d);color:#fff;padding:36px 20px 30px}
+.wrap{max-width:1180px;margin:auto}.badge{display:inline-block;background:rgba(232,207,192,.18);color:var(--peach);border:1px solid rgba(232,207,192,.5);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:800}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.05;margin:14px 0 10px}header p{color:#e8edf5;max-width:850px;line-height:1.65}.credit{color:var(--peach);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px;padding:22px 20px}
+.card{background:var(--card);border:1px solid #ead9cc;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(23,35,51,.08)}
+.card h2{margin:0 0 6px;color:var(--navy);font-size:22px}.card p{color:var(--muted);line-height:1.55}
+label{display:block;font-weight:800;font-size:13px;margin:13px 0 6px;color:var(--navy)}
+input,textarea,select{width:100%;padding:12px 13px;border:1px solid #d8c8bb;border-radius:12px;font:inherit;background:#fffdfb}
+textarea{min-height:86px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer}
+.primary{background:var(--navy);color:#fff;width:100%;margin-top:16px}.soft{background:var(--peach);color:var(--navy)}.ghost{background:#fff;border:1px solid #d8c8bb;color:var(--navy)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.out{background:#fffaf6;border:1px solid #ead9cc;border-radius:14px;padding:15px;line-height:1.65;white-space:pre-wrap;min-height:80px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--cream);border:1px solid var(--dusty);padding:7px 11px;border-radius:999px;font-size:13px;font-weight:700;color:var(--navy)}
+.score{font-size:54px;font-weight:900;color:var(--navy);line-height:1}.bar{height:14px;background:#eee;border-radius:999px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--dusty),var(--green));width:0;transition:.4s}
+.check{list-style:none;padding:0;line-height:2}.check li:before{content:"○ ";font-weight:900;color:var(--dusty)}.check li.ok:before{content:"✓ ";color:var(--green)}
+.resume{background:#fff;border:1px solid #ddd;border-radius:8px;padding:28px;line-height:1.6}.resume h2{margin:0;font-size:30px}.resume h3{color:var(--navy);border-bottom:2px solid var(--peach);padding-bottom:5px;margin:20px 0 8px;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+footer{padding:28px 20px 44px;text-align:center;color:var(--muted)}a{color:var(--navy);font-weight:800}
+@media print{header,.no-print,footer{display:none}body{background:#fff}.grid{display:block;padding:0}.card{box-shadow:none;border:0}.resume{border:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="badge">Trending Career Tool • ATS + LinkedIn</span>
+<h1>AI Resume and LinkedIn Profile Optimizer</h1>
+<p>Turn your experience into a professional resume summary, ATS keywords, strong LinkedIn headlines and a clean printable resume preview in minutes.</p>
+<p class="credit">Built by Ayesha Qaisar — Professional Web Developer, Researcher and Mentor</p>
+</div></header>
+
+<main class="wrap grid">
+<section class="card no-print">
+<h2>1. Your Profile</h2><p>Fill your details. Everything saves automatically in your browser.</p>
+<label>Full name</label><input id="name" placeholder="Your name">
+<div class="row"><div><label>Target role</label><input id="role" placeholder="Full-Stack Web Developer"></div>
+<div><label>Years of experience</label><input id="years" type="number" min="0" placeholder="3"></div></div>
+<label>Skills (comma separated)</label><textarea id="skills" placeholder="JavaScript, React, Node.js, Python, AI, SQL"></textarea>
+<label>Experience highlights</label><textarea id="experience" placeholder="Built business websites, improved client enquiries, mentored students..."></textarea>
+<label>Education</label><input id="education" placeholder="BS Computer Science, Air University">
+<div class="row"><div><label>Email</label><input id="email" placeholder="you@example.com"></div>
+<div><label>Location</label><input id="location" placeholder="Rawalpindi, Pakistan"></div></div>
+<label>Target job keywords</label><textarea id="keywords" placeholder="Paste keywords from the job description"></textarea>
+<button class="primary" onclick="generate()">Generate Optimized Profile</button>
+<div class="actions"><button class="ghost" onclick="loadSample()">Load Sample</button><button class="ghost" onclick="clearAll()">Clear</button></div>
+</section>
+
+<section class="card no-print">
+<h2>2. Professional Summary</h2><p>Copy-ready summary for resume and LinkedIn About.</p>
+<div class="out" id="summary">Your professional summary will appear here.</div>
+<div class="actions"><button class="soft" onclick="copyText('summary')">Copy Summary</button></div>
+<h2 style="margin-top:24px">Skills and ATS Keywords</h2>
+<div class="chips" id="chips"><span class="chip">Your keywords will appear here</span></div>
+</section>
+
+<section class="card no-print">
+<h2>3. LinkedIn Headline Options</h2><p>Choose the headline that fits your goal.</p>
+<div class="out" id="headlines">Your LinkedIn headline options will appear here.</div>
+<div class="actions"><button class="soft" onclick="copyText('headlines')">Copy Headlines</button></div>
+<h2 style="margin-top:24px">ATS Checklist Score</h2>
+<div class="score"><span id="score">0</span><small style="font-size:20px;color:#888">/100</small></div>
+<div class="bar"><i id="bar"></i></div>
+<ul class="check" id="checklist"></ul>
+</section>
+
+<section class="card" style="grid-column:1/-1">
+<h2 class="no-print">4. Resume Preview</h2><p class="no-print">Print or save as PDF with one click.</p>
+<div class="resume" id="resume"></div>
+<div class="actions no-print"><button class="primary" style="width:auto" onclick="window.print()">Print / Save PDF</button>
+<button class="soft" onclick="copyText('resume')">Copy Resume Text</button></div>
+</section>
+</main>
+
+<footer>
+<p><strong>Ayesha Qaisar</strong> — Professional Web Developer, Researcher and Mentor</p>
+<p>Custom full-stack version available with accounts, AI rewriting, job matching, templates and cloud saving. Contact: <a href="mailto:aychstx@gmail.com">aychstx@gmail.com</a> • <a href="https://ayeshaqaisar.aychstx.workers.dev">Website</a> • <a href="https://www.linkedin.com/in/aychstx/">LinkedIn</a></p>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const fields=['name','role','years','skills','experience','education','email','location','keywords'];
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function list(s){return [...new Set(String(s||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean))]}
+function data(){let d={};fields.forEach(f=>d[f]=$(f).value.trim());return d}
+function save(){localStorage.setItem('ai-resume-optimizer',JSON.stringify(data()))}
+function restore(){try{let d=JSON.parse(localStorage.getItem('ai-resume-optimizer')||'{}');fields.forEach(f=>{if(d[f])$(f).value=d[f]})}catch(e){}}
+function generate(){
+ const d=data();save();
+ const skills=list(d.skills), kw=list(d.keywords);
+ const allKw=[...new Set([...skills,...kw])];
+ const years=d.years?d.years+'+ years of experience':'hands-on experience';
+ const top=skills.slice(0,5).join(', ')||'modern digital tools';
+ const summary=`${d.role||'Professional'} with ${years} in ${top}. ${d.experience||'Known for delivering reliable, high-quality work with clear communication and measurable results.'} ${d.education?'Education: '+d.education+'.':''} Focused on solving real business problems, learning fast, and building work that creates trust and results.`;
+ $('summary').textContent=summary;
+ $('chips').innerHTML=allKw.length?allKw.map(k=>`<span class="chip">${esc(k)}</span>`).join(''):'<span class="chip">Add skills to generate keywords</span>';
+ const r=d.role||'Professional', s=skills.slice(0,3).join(' | ')||'Skills | Results | Growth';
+ $('headlines').textContent=[
+  `1. ${r} | ${s} | I Help Businesses Grow with Practical Digital Solutions`,
+  `2. ${r} | ${years} | ${top}`,
+  `3. ${r} | Building Trust, Results and Long-Term Client Relationships`,
+  `4. ${r} | Open to Opportunities | ${s}`
+ ].join('\n\n');
+ const checks=[
+  ['Name and target role added',!!(d.name&&d.role)],
+  ['At least 5 skills listed',skills.length>=5],
+  ['Experience highlights written',d.experience.length>=60],
+  ['Education added',!!d.education],
+  ['Contact email added',/@/.test(d.email)],
+  ['Job keywords included',kw.length>=3],
+  ['Summary length is professional',summary.length>=180&&summary.length<=650],
+  ['LinkedIn headlines generated',true]
+ ];
+ const score=Math.round(checks.filter(c=>c[1]).length/checks.length*100);
+ $('score').textContent=score;$('bar').style.width=score+'%';
+ $('checklist').innerHTML=checks.map(c=>`<li class="${c[1]?'ok':''}">${esc(c[0])}</li>`).join('');
+ $('resume').innerHTML=`<h2>${esc(d.name||'Your Name')}</h2><p><strong>${esc(r)}</strong>${d.location?' • '+esc(d.location):''}${d.email?' • '+esc(d.email):''}</p>
+ <h3>Professional Summary</h3><p>${esc(summary)}</p>
+ <h3>Core Skills</h3><p>${esc(allKw.join(' • ')||'Add your skills')}</p>
+ <h3>Experience</h3><p>${esc(d.experience||'Add your experience highlights.')}</p>
+ <h3>Education</h3><p>${esc(d.education||'Add your education.')}</p>`;
+ return {summary,score,allKw};
+}
+function copyText(id){navigator.clipboard&&navigator.clipboard.writeText($(id).innerText);alert('Copied successfully.')}
+function loadSample(){
+ Object.assign({},{});
+ const sample={name:'Ayesha Qaisar',role:'Professional Web Developer',years:'7',skills:'Full-Stack Development, JavaScript, Python, AI, Research, Mentorship, Social Media',experience:'Builds professional full-stack websites for businesses, researches AI and technology, and mentors students in academics, Python, AI and freelancing since 2016.',education:'BS Computer Science, Air University',email:'aychstx@gmail.com',location:'Rawalpindi, Pakistan',keywords:'web developer, full-stack, AI, research, mentor, freelancing'};
+ fields.forEach(f=>$(f).value=sample[f]||'');generate();
+}
+function clearAll(){fields.forEach(f=>$(f).value='');localStorage.removeItem('ai-resume-optimizer');generate()}
+fields.forEach(f=>$(f).addEventListener('input',()=>{save();generate()}));
+restore();generate();
+</script>
+</body>
+</html>
